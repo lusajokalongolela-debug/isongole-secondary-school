@@ -7,101 +7,88 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <header class="topbar">
-    <a href="#home" class="brand">
-      <img src="assets/longo.png.jpeg" alt="Isongole Secondary School Logo" class="brand-logo">
-      <span>Isongole Secondary School</span>
-    </a>
+    <div class="brand">
+      <a href="#home" class="brand-link">
+        <img src="longo.png.jpeg" alt="Isongole Secondary School Logo" class="logo">
+        <span>Isongole Secondary School</span>
+      </a>
+    </div>
 
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+    <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
       Menu
     </button>
 
-    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+    <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
       <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#academics">Academics</a>
+      <a href="#about">About Us</a>
+      <a href="#subjects">Subjects</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
     <section id="home" class="hero">
-      <div class="hero-content">
-        <h1>Your Welcome to Isongole Secondary School</h1>
-        <p class="motto">Motto: "Eduction for prosperity"</p>
-        <p>Quality O-Level education preparing Form I–IV students for CSEE excellence, discipline, and future leadership.</p>
-        <a href="#academics" class="btn">Explore Subjects</a>
-      </div>
+      <h1>Your Welcome to Isongole Secondary School</h1>
+      <p class="motto">Motto: "Education for prosperity"</p>
+      <p>
+        Quality O-Level education preparing Form I–IV students for CSEE excellence,
+        discipline, and future leadership.
+      </p>
+      <a href="#subjects" class="btn">Explore Subjects</a>
     </section>
 
     <section id="about" class="section">
       <h2>About Us</h2>
       <p>
-        Isongole Secondary School is an O-Level institution committed to academic excellence, practical learning, and strong character development. We provide a supportive environment where every student is encouraged to reach their full potential. your welcome to join us in our journey of nurturing future leaders and responsible citizens.
+        Isongole Secondary School is an O-Level institution committed to academic
+        excellence, moral integrity, and practical preparation for students in
+        Rungwe District, Mbeya Region.
       </p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Our Vision</h3>
-          <p>To nurture confident, knowledgeable, and ethical graduates ready to contribute positively to society.</p>
-        </div>
-        <div class="card">
-          <h3>Our Mission</h3>
-          <p>To deliver quality O-Level education through dedicated teaching, discipline, and continuous mentorship.</p>
-        </div>
-      </div>
     </section>
 
-    <section id="academics" class="section section-alt">
-      <h2>Academics</h2>
-      <p>We follow the national O-Level curriculum (Form I–IV) preparing students for the Certificate of Secondary Education Examination (CSEE).</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Sciences &amp; Math</h3>
-          <ul>
-            <li>Basic Mathematics</li>
-            <li>Physics</li>
-            <li>Chemistry</li>
-            <li>Biology</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Humanities &amp; Languages</h3>
-          <ul>
-            <li>English Language</li>
-            <li>Kiswahili</li>
-            <li>History</li>
-            <li>Geography</li>
-            <li>Civics</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Student Support</h3>
-          <ul>
-            <li>Science Laboratory Practicals</li>
-            <li>Library &amp; Study Rooms</li>
-            <li>Academic Clubs &amp; Debate</li>
-            <li>Sports &amp; Games</li>
-          </ul>
-        </div>
-      </div>
+    <section id="subjects" class="section">
+      <h2>Subjects Offered</h2>
+      <ul>
+        <li>Mathematics, Physics, Chemistry, and Biology</li>
+        <li>English Language, Kiswahili, Geography, and History</li>
+        <li>Civics, Book-Keeping, and Information &amp; Computer Studies</li>
+      </ul>
     </section>
 
-    <section id="contact" class="section">
-      <h2>Contact Us</h2>
-      <div class="card contact-card">
-        <p><strong>School:</strong> Isongole Secondary School</p>
-        <p><strong>Location:</strong> Rungwe district, Mbeya Region</p>
-        <p><strong>Phone:</strong> +255 744934375</p>
-        <p><strong>Email:</strong> info@isongolesec.ac.tz</p>
-        <p><strong>Office Hours:</strong> Monday – Friday, 07:30 – 15:30</p>
-      </div>
+    <section id="contact" class="section contact-section">
+      <h2>Wasiliana Nasi / Inquiry Form</h2>
+      <p>Tuma swali au maombi ya kujiunga na shule moja kwa moja.</p>
+
+      <form id="inquiry-form">
+        <div class="form-group">
+          <label for="name">Jina kamili</label>
+          <input id="name" type="text" name="name" placeholder="Weka jina kamili" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Barua pepe</label>
+          <input id="email" type="email" name="email" placeholder="mfano@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Namba ya simu</label>
+          <input id="phone" type="tel" name="phone" placeholder="+255 ...">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Ujumbe</label>
+          <textarea id="message" name="message" rows="4" placeholder="Andika ujumbe wako hapa" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Tuma Ujumbe</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Isongole Secondary School. All rights reserved, your welcome.</p>
+    <p>&copy; 2026 Isongole Secondary School. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>
