@@ -1,33 +1,28 @@
+const formUrl = "https://script.google.com/macros/s/AKfycbzFgfbcz-vXnJS7imt427XN6GSbVwVaA-nrHCl6Fj9d76AqHUB2vRcagdXmvOwe3oMW/exec";
+
 const menuBtn = document.getElementById("menu-btn");
 const navLinks = document.getElementById("nav-links");
-const formUrl = "https://script.google.com/macros/s/AKfycbyJbM1_HCltg86fK_oEGqVU0JrQfSc1ANxW_rakMq-7jpfWfOZsZzzYrR_fNZps3ocS/exec";
-
-// Open or close the mobile menu
 if (menuBtn && navLinks) {
   menuBtn.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  // Close the mobile menu after clicking a link
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
+    const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!expanded));
+    navLinks.classList.toggle("open");
   });
 }
 
-// Handle inquiry form submission to Google Sheets
-const inquiryForm = document.querySelector("#inquiry-form") || document.querySelector("form");
-const statusEl = document.querySelector("#form-status");
+const inquiryForm = document.getElementById("inquiry-form");
+const formStatus = document.getElementById("form-status");
 
 if (inquiryForm) {
-  inquiryForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const body = new URLSearchParams(new FormData(inquiryForm));
+  inquiryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-    if (statusEl) statusEl.textContent = "Inatuma ujumbe...";
+    const submitBtn = inquiryForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    if (formStatus) formStatus.textContent = "Inatuma...";
+
+    const formData = new FormData(inquiryForm);
+    const body = new URLSearchParams(formData);
 
     try {
       await fetch(formUrl, {
@@ -36,10 +31,16 @@ if (inquiryForm) {
         body
       });
 
-      if (statusEl) statusEl.textContent = "Asante! Ujumbe wako umepokelewa.";
       inquiryForm.reset();
-    } catch (error) {
-      if (statusEl) statusEl.textContent = "Imeshindikana kutuma. Jaribu tena.";
+      if (formStatus) {
+        formStatus.textContent = "Asante! Ujumbe wako umepokelewa.";
+      }
+    } catch (err) {
+      if (formStatus) {
+        formStatus.textContent = "Imeshindwa kutuma. Jaribu tena.";
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 }
